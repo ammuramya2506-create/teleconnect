@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeleConnect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Simulated sign-in, filled by script.js -->
+  <section id="login"></section>
+
+  <div id="app" hidden>
+    <aside id="side">
+      <header>
+        <b class="logo">🔷 TeleConnect</b>
+        <button data-a="new" title="New message, group or channel">✏️</button>
+        <button data-a="theme" title="Light / dark mode">🌓</button>
+        <button data-a="settings" title="Settings">⚙️</button>
+      </header>
+      <input id="search" type="search" placeholder="Search chats and messages">
+      <nav id="tabs"></nav>
+      <ul id="list"></ul>
+      <button id="me" data-a="profile" title="Edit profile"></button>
+    </aside>
+
+    <main id="main">
+      <div id="empty" class="empty">💬<p>Select a chat to start messaging.<br>This is a local demo: nothing is sent over the internet.</p></div>
+      <div id="chat" hidden>
+        <header>
+          <button data-a="back" class="back" title="Back">←</button>
+          <button id="peer" data-a="info" title="Chat details"></button>
+          <button data-a="voice" class="callbtn" title="Voice call (simulated)">📞</button>
+          <button data-a="video" class="callbtn" title="Video call (simulated)">🎥</button>
+          <button data-a="incoming" class="callbtn" title="Simulate an incoming call">📲</button>
+          <button data-a="find" title="Search messages">🔍</button>
+          <button data-a="info" title="Details">ⓘ</button>
+        </header>
+        <input id="find" type="search" placeholder="Search in this chat" hidden>
+        <button id="pinned" data-a="jump" hidden></button>
+        <div id="msgs"></div>
+        <div id="context" hidden><span></span><button data-a="cancel" title="Cancel">✕</button></div>
+        <form id="composer">
+          <label class="attach" title="Attach image, video or document">📎<input id="file" type="file" hidden></label>
+          <input id="text" placeholder="Write a message" autocomplete="off">
+          <button type="button" data-a="audio" title="Send demo audio message">🎤</button>
+          <button title="Send">➤</button>
+        </form>
+      </div>
+    </main>
+
+    <aside id="info" hidden></aside>
+  </div>
+
+  <div id="call" hidden></div>
+  <dialog id="modal"></dialog>
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
